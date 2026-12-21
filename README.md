@@ -1,5 +1,7 @@
 # web-automation-kit
 
+![version](https://img.shields.io/badge/version-v1.8.5-blue) ![license](https://img.shields.io/badge/license-MIT-green)
+
 <img src="assets/icon.png" width="96" align="right" alt="web-automation-kit 图标">
 
 **Chromium 原生调试协议驱动的网页自动化工具箱。** 不装扩展、不起驱动服务、不碰 Selenium / Playwright——一个零依赖的命令行工具直接对 CDP（Chrome DevTools Protocol）下发指令：定时盯值、变化即报、整页截图、批量取数，长跑任务带心跳守护。
@@ -114,6 +116,8 @@ worker 侧一行：`require('fs').writeFileSync('心跳.txt', new Date().toISOSt
 ## 许可证
 
 MIT——可改、可嵌入你自己的项目，保留版权声明即可。改进欢迎提 PR。
+
+版本说明：命令行版与图形版（体验版 / 标准版）同批发布、版本号一致（当前 v1.8.5）。
 
 ```
 Copyright (c) 2026 jiuchen2026
