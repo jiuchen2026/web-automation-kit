@@ -3,7 +3,7 @@ runtime/node.exe
 
 # 本机运行产物 / 个人配置，不要提交
 edge-profile/
-发货包/
+dist/
 node_modules/
 *.log
 ai.json
