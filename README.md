@@ -1,5 +1,7 @@
 # 网页自动化小工具包 · 命令行版（web-automation-kit）
 
+<img src="assets/icon.png" width="96" align="right" alt="web-automation-kit 图标">
+
 > 用 Chrome/Edge 自带的调试协议（CDP，Chrome DevTools Protocol）驱动浏览器：定时盯页面取值、变化弹窗提醒、整页截图、批量取数。
 > 命令行三件套：**cdp.js**（CDP 工具）＋ **guard.js**（心跳守护）＋ **llm-样例.py**（AI 定位接模型示例）。
 > 另有一个图形版（窗口壳 + 面板：点选建任务、任务链、模板、历史图表），独立发布，不在本仓库范围。
