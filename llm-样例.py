@@ -31,7 +31,7 @@
     set LLM_MODEL=deepseek-chat
 
 · 本脚本零依赖（只用 Python 标准库），免费档 429/503 自动回落备用模型。
-· key 只存在你自己电脑的环境变量里，不进任何文件、不进发货包。
+· key 只存在你自己电脑的环境变量里，不进任何文件、不进发布包。
 """
 import argparse
 import json
