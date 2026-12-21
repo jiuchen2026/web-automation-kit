@@ -1,0 +1,22 @@
+# 运行时二进制（Release 完整包里有；源码仓库不带）
+runtime/node.exe
+
+# 本机运行产物 / 个人配置，不要提交
+edge-profile/
+发货包/
+node_modules/
+*.log
+ai.json
+.DS_Store
+Thumbs.db
+
+# 本机运行数据 / 个人配置，不要提交
+监控.json
+任务链.json
+模板.json
+流程.json
+历史-*.csv
+快照-*/
+快照相册-*/
+心跳.txt
+llm.py
