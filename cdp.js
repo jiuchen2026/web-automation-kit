@@ -11,7 +11,7 @@
 //   wait  <页面> "<js>"          轮询等待 JS 为真 [--timeout 秒，默认 30]
 //   watch <页面> "<js>"          定时取值，一变就记日志/触发命令 [--interval 秒 默认 60，可填小数，最快 0.3] [--jitter 百分比 默认 15] [--cooldown 秒 动作后冷却] [--out 日志.txt] [--csv 历史.csv] [--on-change "<命令>"] [--then "<js 变化后在页面里执行>"] [--rounds N] [--notify 0/1 默认1] [--sound wav路径] [--volume 0-100] [--silent 1=只弹泡不响] [--window "HH:MM-HH:MM"] [--dead-after N 默认5]
 //
-// <页面> 的写法：标签 id 前几位，或网址里的任意片段，如 "baidu" / "mooc"
+// <页面> 的写法：标签 id 前几位，或网址里的任意片段，如网址里的任意片段
 // 前提：浏览器需以调试端口启动，见 README。
 const fs = require('fs');
 const path = require('path');

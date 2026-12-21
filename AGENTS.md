@@ -69,9 +69,9 @@ cmd /c "1-启动浏览器.bat"
 | `eval <页面> "<js>"` | 在页面里执行 JS，打印返回值 | `cdp.js eval demo "document.title"` |
 | `goto <页面> <网址>` | 让页面跳转 | `cdp.js goto demo "https://example.com"` |
 | `new <网址>` | 新开一个标签 | `cdp.js new "https://example.com"` |
-| `close <页面>` | 关掉标签 | `cdp.js close taobao` |
-| `shot <页面> <文件.png>` | 截图存盘 | `cdp.js shot taobao "截图.png"` |
-| `wait <页面> "<js>"` | 等 JS 返回真，默认 30 秒超时 | `cdp.js wait taobao "document.readyState==='complete'"` |
+| `close <页面>` | 关掉标签 | `cdp.js close demo` |
+| `shot <页面> <文件.png>` | 截图存盘 | `cdp.js shot demo "截图.png"` |
+| `wait <页面> "<js>"` | 等 JS 返回真，默认 30 秒超时 | `cdp.js wait demo "document.readyState==='complete'"` |
 | `watch <页面> "<js>"` | 定时取值，变了就记日志/执行动作 | 见第 3 节 |
 
 **`<页面>` 怎么写**：标签 id 的前 6–8 位，**或者**网址里的任意片段——只要能在目标标签的 id 或网址里匹配到即可。
