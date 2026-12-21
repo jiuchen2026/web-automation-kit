@@ -66,8 +66,8 @@ cmd /c "1-启动浏览器.bat"
 | 命令 | 作用 | 例子 |
 |---|---|---|
 | `tabs` | 列出所有页面 | `cdp.js tabs` |
-| `eval <页面> "<js>"` | 在页面里执行 JS，打印返回值 | `cdp.js eval taobao "document.title"` |
-| `goto <页面> <网址>` | 让页面跳转 | `cdp.js goto taobao "https://example.com"` |
+| `eval <页面> "<js>"` | 在页面里执行 JS，打印返回值 | `cdp.js eval demo "document.title"` |
+| `goto <页面> <网址>` | 让页面跳转 | `cdp.js goto demo "https://example.com"` |
 | `new <网址>` | 新开一个标签 | `cdp.js new "https://example.com"` |
 | `close <页面>` | 关掉标签 | `cdp.js close taobao` |
 | `shot <页面> <文件.png>` | 截图存盘 | `cdp.js shot taobao "截图.png"` |
