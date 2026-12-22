@@ -1,6 +1,6 @@
 # web-automation-kit
 
-![version](https://img.shields.io/badge/version-v1.8.6-blue) ![license](https://img.shields.io/badge/license-MIT-green)
+![version](https://img.shields.io/badge/version-v1.8.9-blue) ![license](https://img.shields.io/badge/license-MIT-green)
 
 <img src="assets/icon.png" width="96" align="right" alt="web-automation-kit 图标">
 
@@ -26,7 +26,7 @@
 
 ## 环境
 
-- Windows 10/11（桌面通知走系统气泡）
+- Windows 10/11（桌面通知走系统通知中心，老系统退回气泡）
 - Node.js ≥ 22（用了内置 fetch 与全局 WebSocket；旧版没有全局 WebSocket）
 - Chrome / Edge / Brave 任一
 
@@ -53,7 +53,7 @@
 | `close <页面>` | 关标签 |
 | `shot <页面> <文件.png>` | 整页截图 |
 | `wait <页面> "<js>"` | 轮询等待 JS 为真（默认 30 秒超时） |
-| `watch <页面> "<js>"` | 定时取值，变了记日志/弹通知/触发动作（见下） |
+| `watch <页面> "<js>"` | 定时取值，变了记日志/发桌面通知/触发动作（见下） |
 | `watchimg <页面> "<选择器>"` | 定时截一块区域，画面变了存图并通知 |
 
 注意：`eval` 的返回是 JSON 序列化过的——字符串带引号、`null` 表示选择器没命中。取值统一写 `JSON.stringify(...)` 最不易误判。
@@ -77,6 +77,7 @@ run.bat cdp.js watch 0 "document.querySelector('.price').innerText" --interval 3
 | `--rounds N` | 只跑 N 轮 |
 | `--sound 文件.wav --volume 60` | 变化时响提示音 |
 | `--notify 0` | 关通知 |
+| `--silent 1` | 只发桌面通知，不出声（v1.8.9 起真正静音） |
 
 `watch` 启动时会打出一行【免责】，是功能的一部分，别删。
 
@@ -117,7 +118,21 @@ worker 侧一行：`require('fs').writeFileSync('心跳.txt', new Date().toISOSt
 
 MIT——可改、可嵌入你自己的项目，保留版权声明即可。改进欢迎提 PR。
 
-版本说明：命令行版与图形版（体验版 / 标准版）同批发布、版本号一致（当前 v1.8.6）。
+版本说明：命令行版与图形版（体验版 / 标准版）同批发布、版本号一致（当前 v1.8.9）。
+
+## 更新记录
+
+### v1.8.9
+
+- `watch` / `watchimg` 的连接加上超时与关闭清理，断线重连时释放旧 WebSocket，不再泄漏连接或卡在不回话的请求上
+- `--silent 1` 改用真正的静音通知（此前通知 XML 仍带默认提示音，可能继续响）
+- `watchimg` 变化快照文件名改用本机本地时间；`notify.ps1` 的通知出口统一为桌面通知口径
+- 文档同步：AGENTS.md 的命令统一写成 `run.bat ...`（纯源码没有 `runtime` 目录也能照抄），任务链动作补全为八种
+
+### v1.8.8
+
+- 桌面通知改用 Windows 通知中心（WinRT Toast，失败退回旧气泡），`--silent 1` 不再带提示音
+- 连接等待、请求与通知都加超时，断线时不会留下永久挂起的 Promise
 
 ```
 Copyright (c) 2026 jiuchen2026

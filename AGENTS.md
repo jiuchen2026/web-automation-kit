@@ -27,7 +27,7 @@
 
 ```
 cd "<工具根目录>"
-.\runtime\node.exe cdp.js tabs
+run.bat cdp.js tabs
 ```
 
 三种结果，对号入座：
@@ -61,7 +61,7 @@ cmd /c "1-启动浏览器.bat"
 
 ## 2. 命令清单
 
-统一写法：`.\runtime\node.exe cdp.js <命令> [参数]`
+统一写法：`run.bat cdp.js <命令> [参数]`
 
 | 命令 | 作用 | 例子 |
 |---|---|---|
@@ -98,14 +98,14 @@ cmd /c "1-启动浏览器.bat"
 正确做法：**先看一眼这个页面到底有什么**。
 
 ```
-.\runtime\node.exe cdp.js eval <页面> "document.body.innerText.slice(0,600)"
-.\runtime\node.exe cdp.js shot <页面> "先看看.png"
+run.bat cdp.js eval <页面> "document.body.innerText.slice(0,600)"
+run.bat cdp.js shot <页面> "先看看.png"
 ```
 
 或者列出页面上真实存在的 class：
 
 ```
-.\runtime\node.exe cdp.js eval <页面> "JSON.stringify([...new Set([...document.querySelectorAll('[class]')].map(x=>String(x.className)))].slice(0,40))"
+run.bat cdp.js eval <页面> "JSON.stringify([...new Set([...document.querySelectorAll('[class]')].map(x=>String(x.className)))].slice(0,40))"
 ```
 
 拿到真实结构再写选择器。**只有一种情况可以直接写**：用户自己把选择器告诉你了。
@@ -113,7 +113,7 @@ cmd /c "1-启动浏览器.bat"
 写完选择器务必验一次：
 
 ```
-.\runtime\node.exe cdp.js eval <页面> "JSON.stringify(document.querySelector('<你的选择器>')?.innerText)"
+run.bat cdp.js eval <页面> "JSON.stringify(document.querySelector('<你的选择器>')?.innerText)"
 ```
 
 返回 `null` 就是没选中，别往下走。
@@ -123,22 +123,22 @@ cmd /c "1-启动浏览器.bat"
 ### 3.1 「看看这个页面上有什么」
 
 ```
-.\runtime\node.exe cdp.js tabs                      # 先找到目标页
-.\runtime\node.exe cdp.js eval <页面> "document.title"
-.\runtime\node.exe cdp.js eval <页面> "document.body.innerText.slice(0,500)"
-.\runtime\node.exe cdp.js shot <页面> "看.png"        # 眼睛看更准
+run.bat cdp.js tabs                      # 先找到目标页
+run.bat cdp.js eval <页面> "document.title"
+run.bat cdp.js eval <页面> "document.body.innerText.slice(0,500)"
+run.bat cdp.js shot <页面> "看.png"        # 眼睛看更准
 ```
 
 ### 3.2 「监控一个值，变了告诉我」
 
 ```
-.\runtime\node.exe cdp.js watch <页面> "document.querySelector('.price').innerText" ^
+run.bat cdp.js watch <页面> "document.querySelector('.price').innerText" ^
   --interval 60 --out 监控价格.txt
 ```
 
 - `--interval` 秒，**可填小数，最快 0.3**；不给默认 60
 - 只在值**变化**时记一行「旧值 → 新值」，不变不刷屏
-- 变化时自动弹 Windows 气泡 + 响一声（`--notify 0` 关掉）
+- 变化时自动发桌面通知 + 响一声（`--notify 0` 关掉；`--silent 1` 只发通知不出声）
 - 日志文件不给就用默认名；`--csv 历史.csv` 额外存一份「时间,值」给 Excel
 
 常用附加参数：
@@ -154,7 +154,7 @@ cmd /c "1-启动浏览器.bat"
 ### 3.3 「监控一块区域的画面」（页面上的东西没有文字可抓时）
 
 ```
-.\runtime\node.exe cdp.js watchimg <页面> "<css选择器>" --interval 30 --shots 快照
+run.bat cdp.js watchimg <页面> "<css选择器>" --interval 30 --shots 快照
 ```
 
 按元素位置裁图，比图片哈希，变了就存一张 `快照\变化-时分秒.png` 并通知。
@@ -163,7 +163,7 @@ cmd /c "1-启动浏览器.bat"
 ### 3.4 「把页面上的数据批量抓下来」
 
 ```
-.\runtime\node.exe cdp.js eval <页面> "JSON.stringify([...document.querySelectorAll('.item')].map(x=>x.innerText.trim()))"
+run.bat cdp.js eval <页面> "JSON.stringify([...document.querySelectorAll('.item')].map(x=>x.innerText.trim()))"
 ```
 
 返回值是一段 JSON 字符串，自己解析即可。
@@ -171,7 +171,7 @@ cmd /c "1-启动浏览器.bat"
 ### 3.5 「我的长跑脚本死了要自动拉起来」
 
 ```
-.\runtime\node.exe guard.js --file 心跳.txt --stale 600 --restart "node worker.js"
+run.bat guard.js --file 心跳.txt --stale 600 --restart "node worker.js"
 ```
 
 判据是**心跳文件的修改时间**，不是进程号——假死（进程在但不干活）也能发现。
@@ -199,7 +199,7 @@ cmd /c "1-启动浏览器.bat"
 2. **不要碰登录凭据**：账号密码、验证码、身份证等信息不写进任何文件、不写进日志。
 3. **不要关用户的浏览器**：那个受控窗口可能正跑着别的任务。要新开页面用 `new`，不要 `close` 不认识的标签。
 4. **高频要有节制**：`--interval` 低于 1 秒只在确实需要的几分钟内用，长跑会被站点风控。工具默认带 ±15% 随机抖动，别关。
-5. **`--then` 与点击类动作只做「看」类**：`--then` 是「值变了之后在页面里执行的小动作」，只能点非提交类按钮、翻页、展开这类可撤销动作——工具会自动拦「提交订单/付款/下单」字样与 `type=submit`。抢购、自动付款、批量提交一律不给命令，直接说做不到，替代方案是「监控变化弹窗叫他自己点」。
+5. **`--then` 与点击类动作只做「看」类**：`--then` 是「值变了之后在页面里执行的小动作」，只能点非提交类按钮、翻页、展开这类可撤销动作——工具会自动拦「提交订单/付款/下单」字样与 `type=submit`。抢购、自动付款、批量提交一律不给命令，直接说做不到，替代方案是「监控变化发桌面通知叫他自己点」。
 
 ---
 
@@ -212,10 +212,10 @@ AI 直接走第 2 节的命令行更快，**不需要起这个面板**。
 
 用户想「打开页面→等东西出来→点一下→通知我」这类多步活时，面板的任务链卡能串 2–12 步自动跑：
 
-- **动作只有七种**：打开网址 / 等元素出现 / 等到值满足条件（含、等、不等、有变化）/ 读一个值 / 点一个按钮（非提交类）/ 截图 / 弹通知；
+- **动作只有八种**：打开网址 / 等元素出现 / 等到值满足条件（含、等、不等、有变化）/ 读一个值 / 点一个按钮（非提交类）/ 按文字点按钮（非提交类）/ 截图 / 发桌面通知；
 - **没有的动作就是没有**：填表单、提交、下单、付款、失败自动重试——不在白名单里，保存时会被拒。用户非要，让他手动点最后一下，或改源码自负（见 `接入模型.md` §六）；
 - **两道闸**：保存时校验选择器/文字命中提交类特征直接拒；运行到 click 那步还会再查一遍元素当前文字，变了再拦一次；
-- 步与步之间强制间隔 ≥1 秒，失败即停、弹通知等人，不自动重试；
+- 步与步之间强制间隔 ≥1 秒，失败即停、发桌面通知等人，不自动重试；
 - 链条存 `任务链.json`，面板「我的链条」里可运行/编辑/删除。
 
 帮用户搭链时也守同样的边界：可以建议「监控到变化→通知他本人」的替代方案，不要绕。
@@ -224,5 +224,5 @@ AI 直接走第 2 节的命令行更快，**不需要起这个面板**。
 
 ## 7. 一句话总结给 AI
 
-> 找到工具目录 → `runtime\node.exe cdp.js tabs` 自检 → 不通就跑 `1-启动浏览器.bat` → 之后一切用 `eval` 取值、`watch` 监控取值、`shot` 截图。
+> 找到工具目录 → `run.bat cdp.js tabs` 自检 → 不通就跑 `1-启动浏览器.bat` → 之后一切用 `eval` 取值、`watch` 监控取值、`shot` 截图。
 > 所有命令都是「跑一次就退出」，不会挂住终端（`watch` 除外，它会一直跑）。
